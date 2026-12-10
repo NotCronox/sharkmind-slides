@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SharkMind · Think beyond the pitch</title>
+<meta name="description" content="SharkMind: an AI-powered startup evaluation tool. A one-minute story by Karina.">
+<meta name="theme-color" content="#071A33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SharkMind · Think beyond the pitch">
+<meta property="og:description" content="An AI-powered startup evaluation tool. A one-minute story by Karina.">
+<meta property="og:url" content="https://notcronox.github.io/sharkmind-slides/">
+<meta property="og:image" content="https://notcronox.github.io/sharkmind-slides/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PlusJakartaSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body class="is-loading">
+
+<!-- Layer 1 · real footage -->
+<div id="footage" aria-hidden="true">
+  <video id="v-s1" class="clip" src="assets/video/s1.mp4" poster="assets/video/s1.jpg" muted playsinline preload="auto"></video>
+  <video id="v-s3" class="clip" src="assets/video/s3.mp4" poster="assets/video/s3.jpg" muted playsinline preload="auto"></video>
+  <video id="v-s4" class="clip" src="assets/video/s4.mp4" poster="assets/video/s4.jpg" muted playsinline preload="auto"></video>
+  <div class="shade" id="shade"></div>
+</div>
+
+<!-- Layer 2 · deep water (WebGL) -->
+<canvas id="water" aria-hidden="true"></canvas>
+<div id="water-fallback" aria-hidden="true"></div>
+
+<!-- Layer 3 · content stage (1920 × 1080, scaled) -->
+<main id="stage">
+
+  <!-- persistent chrome -->
+  <header class="chrome">
+    <div class="brand-mini" id="brandMini">
+      <span class="mark-tile sm"><svg viewBox="0 0 24 24"><use href="#fin"/></svg></span>
+      <span class="wordmark"><b>SHARK</b><i>MIND</i></span>
+    </div>
+    <nav class="steps" id="steps" aria-label="Slides">
+      <button data-go="0"><span>01</span>Hook</button>
+      <button data-go="1"><span>02</span>How it works</button>
+      <button data-go="2"><span>03</span>Testing</button>
+      <button data-go="3"><span>04</span>What's next</button>
+    </nav>
+  </header>
+  <div class="gauge" aria-hidden="true">
+    <div class="gauge-line"><i></i><i></i><i></i><i></i></div>
+    <div class="gauge-dot" id="gaugeDot"></div>
+    <span class="gauge-top">Surface</span><span class="gauge-bot">Depth</span>
+  </div>
+
+  <!-- 01 · HOOK & PROJECT -->
+  <section class="slide s1" data-label="Hook">
+    <div class="s1-phrases">
+      <p class="phrase">Thousands of dollars</p>
+      <p class="phrase">Months of work</p>
+      <p class="phrase">One big idea</p>
+      <p class="phrase last"><small>And in the end,</small><span class="sink">no customers</span></p>
+    </div>
+
+    <h1 class="s1-q">
+      <span class="q-line">Why do businesses fail</span>
+      <span class="q-line accent">before they even get started?</span>
+    </h1>
+
+    <div class="s1-me">
+      <span class="kicker">Hi, I'm</span>
+      <strong class="me-name">Karina</strong>
+      <span class="me-tag">Passionate about business <em>×</em> AI</span>
+    </div>
+
+    <div class="s1-black"></div>
+
+    <div class="s1-brand">
+      <div class="brand-glow"></div>
+      <div class="mark-tile lg">
+        <svg viewBox="0 0 24 24" class="fin-draw">
+          <path class="fin-body" d="M5 19C5 19 8.5 18 11.5 13.5C14.5 9 17 4.5 19 4C18 7.5 17 12 19 15.5C16.5 15.5 12 16.5 5 19Z"/>
+          <path class="fin-line" d="M7 18.5C9.5 17.5 12 15 14 11"/>
+        </svg>
+      </div>
+      <div class="wordmark xl"><b>SHARK</b><i>MIND</i></div>
+      <p class="brand-tag">An <strong>AI-powered</strong> startup evaluation tool</p>
+    </div>
+  </section>
+
+  <!-- 02 · HOW IT WORKS -->
+  <section class="slide s2" data-label="How it works">
+    <div class="head">
+      <span class="kicker">02 · How it works</span>
+      <h2>Six criteria, <span class="accent">one viability score</span></h2>
+    </div>
+
+    <svg class="s2-wires" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="wire w1" d="M512 513 H 616"/>
+      <path class="wire w2" d="M1236 513 H 1388"/>
+      <path class="wire w3" d="M1570 700 V 826"/>
+      <path class="pulse p1" d="M512 513 H 616"/>
+      <path class="pulse p2" d="M1236 513 H 1388"/>
+      <path class="pulse p3" d="M1570 700 V 826"/>
+      <g class="knots">
+        <circle class="knot k1" cx="512" cy="513" r="5"/><circle class="knot k1" cx="616" cy="513" r="5"/>
+        <circle class="knot k2" cx="1236" cy="513" r="5"/><circle class="knot k2" cx="1388" cy="513" r="5"/>
+        <circle class="knot k3" cx="1570" cy="700" r="5"/><circle class="knot k3" cx="1570" cy="826" r="5"/>
+      </g>
+    </svg>
+
+    <div class="s2-tools">
+      <span class="tool"><i class="dot"></i>AI-assisted development</span>
+      <span class="tool"><i class="dot"></i>Google AI Studio</span>
+      <span class="tool gemini"><i class="spark"></i>Gemini API</span>
+      <div class="idea card">
+        <span class="kicker">Business idea</span>
+        <span class="idea-text">IoT predictive maintenance for dental clinics</span>
+        <span class="typing"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="s2-bars card" id="bars">
+      <div class="bars-head"><span class="kicker">Individual scores</span><span class="kicker dim">Weight</span></div>
+      <!-- rows injected by s2.js from real session data -->
+      <div class="sum"><span class="kicker">Σ Weighted sum</span><b class="mono" id="sumVal">0.00</b></div>
+    </div>
+
+    <div class="s2-ring">
+      <span class="kicker ring-label">Overall viability</span>
+      <svg viewBox="0 0 400 400" class="ring">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+          <filter id="ringBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <circle class="ring-track" cx="200" cy="200" r="160"/>
+        <circle class="ring-glow" cx="200" cy="200" r="160" filter="url(#ringBlur)"/>
+        <circle class="ring-fill" cx="200" cy="200" r="160"/>
+      </svg>
+      <div class="ring-num"><b id="ringVal">0</b><span>/100</span></div>
+      <span class="ring-verdict">Moderate viability</span>
+    </div>
+
+    <div class="s2-out">
+      <div class="out card risks">
+        <span class="out-ic">!</span>
+        <div><span class="kicker">Identified risks</span>
+          <ul><li>Technical reliability <em class="sev hi">High</em></li><li>Legal liability <em class="sev">Medium</em></li><li>Hardware installation <em class="sev">Medium</em></li></ul></div>
+      </div>
+      <div class="out card moves">
+        <span class="out-ic ok">↗</span>
+        <div><span class="kicker">Improvement strategies</span>
+          <ul><li>Run a smoke test or letter-of-intent campaign</li><li>Build a proof-of-concept sensor</li><li>Validate how often failures really happen</li></ul></div>
+      </div>
+    </div>
+
+    <span class="footnote">Example · Dental IoT idea · real SharkMind session</span>
+  </section>
+
+  <!-- 03 · TESTING & LEARNINGS -->
+  <section class="slide s3" data-label="Testing">
+    <div class="head">
+      <span class="kicker">03 · Testing &amp; learnings</span>
+      <h2>Three tests, <span class="accent">one limitation</span></h2>
+    </div>
+
+    <div class="s3-tests">
+      <span class="pill">Fictional test scenarios</span>
+      <div class="test card" data-score="58"><span class="t-name">NutriBox</span><span class="t-id mono">TEST 01</span><b class="t-score"><i>0</i><small>/100</small></b><span class="t-bar"><i></i></span></div>
+      <div class="test card" data-score="51"><span class="t-name">SkillBridge</span><span class="t-id mono">TEST 02</span><b class="t-score"><i>0</i><small>/100</small></b><span class="t-bar"><i></i></span></div>
+      <div class="test card" data-score="40"><span class="t-name">GreenPulse</span><span class="t-id mono">TEST 03</span><b class="t-score"><i>0</i><small>/100</small></b><span class="t-bar"><i></i></span></div>
+    </div>
+
+    <div class="s3-claim card">
+      <span class="kicker">AI report · Key finding</span>
+      <p class="claim">Operating <mark>permit</mark> secured for all locations.</p>
+      <span class="badge fact">✓ Fact</span>
+      <span class="badge assume">⚠ Assumption</span>
+      <span class="claim-note mono">Illustrative example · sounds convincing, no evidence</span>
+      <span class="scan"></span>
+    </div>
+
+    <div class="s3-lesson">
+      <span class="kicker">Expert feedback</span>
+      <div class="lesson-row">
+        <span class="lesson">Customer discovery</span>
+        <span class="lesson-plus">+</span>
+        <span class="lesson">Real-world validation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · WHAT'S NEXT -->
+  <section class="slide s4" data-label="What's next">
+    <div class="head center">
+      <span class="kicker">04 · What's next</span>
+    </div>
+    <div class="s4-orbit">
+      <svg viewBox="0 0 640 640" class="orbit" id="orbit" aria-hidden="true"></svg>
+      <div class="orbit-core"><b>17</b><span>Goals</span></div>
+    </div>
+    <h2 class="s4-title">AI projects for the <span class="accent">UN Sustainable Development Goals</span></h2>
+    <div class="s4-end">
+      <span class="mark-tile md"><svg viewBox="0 0 24 24"><use href="#fin"/></svg></span>
+      <p>And this is just <span class="accent">the beginning.</span></p>
+    </div>
+  </section>
+
+  <div class="hint" id="hint"><kbd>→</kbd> to continue</div>
+</main>
+
+<div id="grain" aria-hidden="true"></div>
+<div id="loader" aria-hidden="true"><span class="mark-tile md"><svg viewBox="0 0 24 24"><use href="#fin"/></svg></span><i class="bar"><b id="loadBar"></b></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fin" viewBox="0 0 24 24">
+    <path d="M5 19C5 19 8.5 18 11.5 13.5C14.5 9 17 4.5 19 4C18 7.5 17 12 19 15.5C16.5 15.5 12 16.5 5 19Z" fill="#DCEBFA"/>
+    <path d="M7 18.5C9.5 17.5 12 15 14 11" stroke="#0B2545" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/water.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/s1.js"></script>
+<script src="js/s2.js"></script>
+<script src="js/s3.js"></script>
+<script src="js/s4.js"></script>
+<script>SM.deck.start();</script>
+</body>
+</html>
